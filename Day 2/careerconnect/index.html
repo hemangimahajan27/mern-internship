@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerConnect | Find Your Dream Job</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">CareerConnect</a>
+
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#jobs">Find Jobs</a>
+                <a href="#about">About</a>
+                <a href="application-form.html">Apply</a>
+            </nav>
+
+            <a href="application-form.html" class="btn nav-btn">
+                Get Started
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+
+            <span class="hero-label">YOUR CAREER STARTS HERE</span>
+
+            <h1>
+                Find the Right Job.<br>
+                Build Your Future.
+            </h1>
+
+            <p>
+                Discover exciting career opportunities, connect with
+                leading companies, and take the next step in your
+                professional journey.
+            </p>
+
+            <!-- Search Form -->
+            <form class="search-form" action="#jobs" method="get">
+
+                <input
+                    type="text"
+                    name="keyword"
+                    placeholder="Job title or keyword"
+                    aria-label="Job title or keyword"
+                >
+
+                <input
+                    type="text"
+                    name="location"
+                    placeholder="Location"
+                    aria-label="Job location"
+                >
+
+                <button type="submit" class="btn">
+                    Search Jobs
+                </button>
+
+            </form>
+
+            <a href="#jobs" class="hero-link">
+                Explore Opportunities →
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- Featured Jobs -->
+    <section class="jobs-section" id="jobs">
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-label">CAREER OPPORTUNITIES</span>
+                <h2>Featured Jobs</h2>
+                <p>
+                    Explore opportunities that match your skills
+                    and career goals.
+                </p>
+            </div>
+
+            <div class="job-grid">
+
+                <!-- Job 1 -->
+                <article class="job-card">
+                    <span class="job-type">Full Time</span>
+                    <h3>MERN Stack Developer</h3>
+                    <p class="company">Tech Solutions Pvt. Ltd.</p>
+                    <p class="job-detail">Pune, Maharashtra</p>
+                    <p class="job-detail">Experience: Fresher</p>
+                    <p class="salary">₹3 - 5 LPA</p>
+                    <a href="application-form.html" class="job-btn">
+                        Apply Now
+                    </a>
+                </article>
+
+                <!-- Job 2 -->
+                <article class="job-card">
+                    <span class="job-type">Full Time</span>
+                    <h3>Python Developer</h3>
+                    <p class="company">Innovate Technologies</p>
+                    <p class="job-detail">Mumbai, Maharashtra</p>
+                    <p class="job-detail">Experience: 0-1 Years</p>
+                    <p class="salary">₹3 - 4.5 LPA</p>
+                    <a href="application-form.html" class="job-btn">
+                        Apply Now
+                    </a>
+                </article>
+
+                <!-- Job 3 -->
+                <article class="job-card">
+                    <span class="job-type">Internship</span>
+                    <h3>Frontend Developer</h3>
+                    <p class="company">WebCraft Solutions</p>
+                    <p class="job-detail">Remote</p>
+                    <p class="job-detail">Experience: Fresher</p>
+                    <p class="salary">₹10,000 - ₹15,000/month</p>
+                    <a href="application-form.html" class="job-btn">
+                        Apply Now
+                    </a>
+                </article>
+
+                <!-- Job 4 -->
+                <article class="job-card">
+                    <span class="job-type">Full Time</span>
+                    <h3>Backend Developer</h3>
+                    <p class="company">CodeTech Systems</p>
+                    <p class="job-detail">Bangalore, Karnataka</p>
+                    <p class="job-detail">Experience: 1-2 Years</p>
+                    <p class="salary">₹4 - 6 LPA</p>
+                    <a href="application-form.html" class="job-btn">
+                        Apply Now
+                    </a>
+                </article>
+
+                <!-- Job 5 -->
+                <article class="job-card">
+                    <span class="job-type">Remote</span>
+                    <h3>React.js Developer</h3>
+                    <p class="company">Digital Growth Pvt. Ltd.</p>
+                    <p class="job-detail">Remote</p>
+                    <p class="job-detail">Experience: Fresher</p>
+                    <p class="salary">₹3 - 5 LPA</p>
+                    <a href="application-form.html" class="job-btn">
+                        Apply Now
+                    </a>
+                </article>
+
+                <!-- Job 6 -->
+                <article class="job-card">
+                    <span class="job-type">Full Time</span>
+                    <h3>Software Developer</h3>
+                    <p class="company">NextGen Technologies</p>
+                    <p class="job-detail">Hyderabad, Telangana</p>
+                    <p class="job-detail">Experience: 0-2 Years</p>
+                    <p class="salary">₹3.5 - 6 LPA</p>
+                    <a href="application-form.html" class="job-btn">
+                        Apply Now
+                    </a>
+                </article>
+
+            </div>
+
+            <div class="view-all">
+                <a href="../job-listing.html" class="btn btn-outline">
+                    View All Jobs
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Popular Skills -->
+    <section class="skills-section">
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-label">GROW YOUR SKILLS</span>
+                <h2>Popular Skills</h2>
+                <p>Explore skills that employers are looking for.</p>
+            </div>
+
+            <div class="skills-container">
+                <span class="skill">HTML</span>
+                <span class="skill">CSS</span>
+                <span class="skill">JavaScript</span>
+                <span class="skill">React.js</span>
+                <span class="skill">Node.js</span>
+                <span class="skill">MongoDB</span>
+                <span class="skill">Python</span>
+                <span class="skill">SQL</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container about-content">
+
+            <div class="about-text">
+                <span class="section-label">ABOUT CAREERCONNECT</span>
+
+                <h2>Connecting Talent With Opportunity</h2>
+
+                <p>
+                    CareerConnect helps job seekers discover suitable
+                    opportunities and connect with companies.
+                </p>
+
+                <p>
+                    Whether you are a fresher, experienced professional,
+                    or looking for an internship, we make your job
+                    search easier.
+                </p>
+
+                <a href="application-form.html" class="btn">
+                    Start Your Journey
+                </a>
+            </div>
+
+            <div class="about-image">
+                <img
+                    src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=900"
+                    alt="Professionals collaborating in an office"
+                >
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Call To Action -->
+    <section class="cta-section">
+        <div class="container cta-content">
+
+            <h2>Ready to Take the Next Step?</h2>
+
+            <p>
+                Create your opportunity and find a job that matches
+                your career ambitions.
+            </p>
+
+            <a href="application-form.html" class="btn cta-btn">
+                Apply for a Job
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <div>
+                <h2>CareerConnect</h2>
+                <p>Connecting people with better opportunities.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#jobs">Jobs</a>
+                <a href="#about">About</a>
+                <a href="application-form.html">Apply</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            <p>&copy; 2026 CareerConnect. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

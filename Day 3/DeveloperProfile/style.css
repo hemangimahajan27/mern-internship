@@ -1,0 +1,133 @@
+
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f4f8;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Profile Card */
+.profile-card {
+    background-color: white;
+    width: 100%;
+    max-width: 400px;
+
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 15px;
+
+    text-align: center;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Profile Image */
+.profile-image img {
+    width: 130px;
+    height: 130px;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    border: 4px solid #16a085;
+    margin-bottom: 20px;
+}
+
+/* Name */
+.profile-card h1 {
+    font-size: 26px;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+/* Professional Title */
+.profile-card h3 {
+    font-size: 16px;
+    color: #16a085;
+    margin-bottom: 15px;
+}
+
+/* Description */
+.description {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* Skills */
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+
+    margin-bottom: 25px;
+}
+
+.skills span {
+    background-color: #e8f6f3;
+    color: #117864;
+
+    padding: 8px 12px;
+    border-radius: 20px;
+
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Portfolio Button */
+.btn {
+    display: inline-block;
+
+    background-color: #16a085;
+    color: white;
+
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #117864;
+    transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+
+    .profile-card {
+        padding: 20px;
+    }
+
+    .profile-card h1 {
+        font-size: 22px;
+    }
+
+    .profile-card h3 {
+        font-size: 14px;
+    }
+
+    .profile-image img {
+        width: 110px;
+        height: 110px;
+    }
+}

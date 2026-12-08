@@ -1,0 +1,184 @@
+# Mini Assignment — MERN Application Planning
+
+**1. Application Name:**
+
+JobConnect – Online Job Portal
+
+**2. Target Users:**
+
+- Job seekers looking for employment opportunities.
+- Recruiters who want to post job openings and hire candidates.
+- Admins who manage users and job listings.
+
+**3. Problem the Application Solves:**
+
+Many job seekers face difficulties finding suitable job opportunities and applying for jobs. Recruiters also find it challenging to manage applications and candidate information. This application provides a single platform where job seekers can search and apply for jobs, while recruiters can post jobs and manage applications.
+
+**4. Main Features:**
+
+- User registration and login.
+- Role-based authentication (Job Seeker, Recruiter, Admin).
+- Job posting and management.
+- Search and filter jobs by location, skills, and job type.
+- Apply for jobs by uploading resumes.
+- View application status.
+- Recruiters can view and manage applications.
+- Admin can manage users and job listings.
+- User profile management.
+
+**5. Frontend Requirements (React.js):**
+
+- Responsive and user-friendly interface.
+- Home page with available job listings.
+- Registration and login pages.
+- Job search and filter functionality.
+- Job details page.
+- Job application form.
+- Job seeker dashboard.
+- Recruiter dashboard.
+- Admin dashboard.
+- React Router for navigation.
+- Axios for API communication.
+
+**6. Backend Requirements (Node.js and Express.js):**
+
+- Create RESTful APIs.
+- Implement user registration and login.
+- JWT-based authentication and authorization.
+- Handle job creation, updating, and deletion.
+- Manage job applications.
+- Upload and manage resumes.
+- Validate user input.
+- Implement role-based access control.
+- Handle errors and API responses.
+
+**7. Database Information (MongoDB):**
+
+**User Collection:**
+
+- User ID
+- Full name
+- Email
+- Password
+- Role
+- Contact number
+
+**Job Collection:**
+
+- Job ID
+- Job title
+- Company name
+- Job description
+- Required skills
+- Location
+- Salary
+- Job type
+
+**Application Collection:**
+
+- Application ID
+- Job ID
+- Applicant ID
+- Resume
+- Application date
+- Application status
+
+**8. Possible API Endpoints:**
+
+1. POST – /api/auth/register  
+   Purpose: Register a new user.
+
+2. POST – /api/auth/login  
+   Purpose: Login user.
+
+3. GET – /api/jobs  
+   Purpose: Get all job listings.
+
+4. GET – /api/jobs/:id  
+   Purpose: Get job details by ID.
+
+5. POST – /api/jobs  
+   Purpose: Create a new job.
+
+6. PUT – /api/jobs/:id  
+   Purpose: Update job details.
+
+7. DELETE – /api/jobs/:id  
+   Purpose: Delete a job.
+
+8. POST – /api/applications  
+   Purpose: Apply for a job.
+
+9. GET – /api/applications  
+   Purpose: View all applications.
+
+10. PUT – /api/applications/:id  
+    Purpose: Update application status.
+
+11. GET – /api/users/profile  
+    Purpose: Get user profile.
+
+12. PUT – /api/users/profile  
+    Purpose: Update user profile.
+
+**Conclusion:**
+
+JobConnect is a MERN stack application that connects job seekers with recruiters. React.js will be used for frontend development, Node.js and Express.js for backend development, and MongoDB for storing application data. The application will provide an easy and efficient way to search for jobs, apply for opportunities, and manage recruitment activities.
+
+**Learning Outcome:**
+
+This project will help me understand full-stack development, CRUD operations, REST APIs, authentication, MongoDB database management, and frontend-backend integration.
+
+# Mini Assignment — Design Your First Data Structure
+
+**Selected Application: JobConnect – Online Job Portal**
+
+For the JobConnect application, I have identified three main types of data that need to be stored in the MongoDB database: Users, Jobs, and Applications.
+
+### 1. User
+
+The User collection stores information about job seekers, recruiters, and administrators.
+
+Fields:
+- fullName
+- email
+- password
+- role
+- phoneNumber
+- profileImage
+- skills
+- createdAt
+
+### 2. Job
+
+The Job collection stores information about job vacancies posted by recruiters.
+
+Fields:
+- jobTitle
+- companyName
+- description
+- requiredSkills
+- location
+- salary
+- jobType
+- recruiterId
+- createdAt
+
+### 3. Application
+
+The Application collection stores information about job applications submitted by job seekers.
+
+Fields:
+- jobId
+- applicantId
+- resume
+- coverLetter
+- applicationDate
+- applicationStatus
+- recruiterFeedback
+
+### Conclusion
+
+These three data structures will help organize and manage the information in the JobConnect application. MongoDB will store the data in collections, and each collection will contain documents with the required fields.
+
+This exercise helps me understand how to plan database structures before starting backend development in a MERN stack application.

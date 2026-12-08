@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerConnect - Application Form</title>
+
+    <link rel="stylesheet" href="application-form.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="form-header">
+        <div class="header-content">
+            <h1>CareerConnect</h1>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="../job-listing.html">Jobs</a>
+                <a href="application-form.html">Apply</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="form-container">
+
+        <div class="form-heading">
+            <h2>Job Application Form</h2>
+            <p>Fill in the details below to apply for your desired position.</p>
+        </div>
+
+        <form action="#" method="post" enctype="multipart/form-data">
+
+            <!-- Personal Information -->
+            <fieldset>
+                <legend>Personal Information</legend>
+
+                <div class="form-group">
+                    <label for="fullname">Full Name:</label>
+                    <input
+                        type="text"
+                        id="fullname"
+                        name="fullname"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address:</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number:</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        placeholder="Enter 10-digit phone number"
+                        required
+                    >
+                </div>
+            </fieldset>
+
+            <!-- Professional Information -->
+            <fieldset>
+                <legend>Professional Information</legend>
+
+                <div class="form-group">
+                    <label for="resume">Upload Resume:</label>
+                    <input
+                        type="file"
+                        id="resume"
+                        name="resume"
+                        accept=".pdf,.doc,.docx"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="skills">Technical Skills:</label>
+                    <textarea
+                        id="skills"
+                        name="skills"
+                        placeholder="Enter your technical skills"
+                        rows="4"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="experience">Experience Level:</label>
+                    <select id="experience" name="experience" required>
+                        <option value="">Select Experience</option>
+                        <option value="fresher">Fresher</option>
+                        <option value="internship">Internship Experience</option>
+                        <option value="1-2">1-2 Years</option>
+                        <option value="3+">3+ Years</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <!-- Application Information -->
+            <fieldset>
+                <legend>Application Information</legend>
+
+                <div class="form-group">
+                    <label for="position">Applying For:</label>
+                    <select id="position" name="position" required>
+                        <option value="">Select Position</option>
+                        <option value="mern">MERN Stack Developer</option>
+                        <option value="python">Python Developer</option>
+                        <option value="frontend">Frontend Developer</option>
+                        <option value="backend">Backend Developer</option>
+                        <option value="intern">Software Developer Intern</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Preferred Location:</label>
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        placeholder="Enter preferred location"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Preferred Work Mode:</label>
+
+                    <div class="radio-group">
+                        <label>
+                            <input
+                                type="radio"
+                                id="office"
+                                name="workmode"
+                                value="office"
+                                required
+                            >
+                            Office
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                id="remote"
+                                name="workmode"
+                                value="remote"
+                            >
+                            Remote
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                id="hybrid"
+                                name="workmode"
+                                value="hybrid"
+                            >
+                            Hybrid
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="coverletter">Cover Letter:</label>
+                    <textarea
+                        id="coverletter"
+                        name="coverletter"
+                        placeholder="Write a short cover letter"
+                        rows="5"
+                    ></textarea>
+                </div>
+            </fieldset>
+
+            <!-- Declaration -->
+            <fieldset>
+                <legend>Declaration</legend>
+
+                <div class="checkbox-group">
+                    <label>
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            name="terms"
+                            required
+                        >
+                        I agree to the terms and conditions.
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            id="privacy"
+                            name="privacy"
+                            required
+                        >
+                        I agree to the privacy policy.
+                    </label>
+                </div>
+            </fieldset>
+
+            <!-- Buttons -->
+            <div class="form-buttons">
+                <button type="submit" class="submit-btn">
+                    Submit Application
+                </button>
+
+                <button type="reset" class="reset-btn">
+                    Reset Form
+                </button>
+            </div>
+
+        </form>
+
+        <p class="form-footer">
+            Thank you for choosing CareerConnect!
+        </p>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 CareerConnect. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

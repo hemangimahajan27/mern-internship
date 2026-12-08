@@ -1,0 +1,255 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #263238;
+}
+
+/* Header */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.logo {
+    color: #e66b32;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: #333;
+}
+
+.login-btn {
+    padding: 10px 20px;
+    background: #e66b32;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Hero */
+.hero {
+    text-align: center;
+    padding: 65px 20px 25px;
+    background: #fff3ec;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Search Bar */
+.search-box {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 25px 20px 50px;
+    background: #fff3ec;
+}
+
+.search-box input {
+    width: 350px;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.search-box button {
+    padding: 13px 22px;
+    background: #e66b32;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Job Cards */
+.jobs-section {
+    padding: 55px 8%;
+    text-align: center;
+}
+
+.jobs-section h2 {
+    margin-bottom: 12px;
+}
+
+.section-description {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.job-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.job-card {
+    padding: 25px;
+    text-align: left;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+
+.job-card h3 {
+    color: #e66b32;
+    margin-bottom: 12px;
+}
+
+.job-card p {
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.company {
+    font-weight: bold;
+}
+
+.job-details {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0;
+    font-size: 13px;
+}
+
+.job-details span {
+    padding: 7px;
+    background: #fff0e7;
+    border-radius: 4px;
+}
+
+.apply-btn {
+    width: 100%;
+    padding: 11px;
+    background: #263238;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #263238;
+    color: white;
+}
+
+footer p {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navbar nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .job-container {
+        grid-template-columns: 1fr;
+    }
+
+    .search-box {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .search-box input {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+}
+
+.company-info {
+    margin: 30px auto;
+    padding: 25px;
+    max-width: 600px;
+    background: #f5f5f5;
+    border-radius: 10px;
+}
+
+.company-info h2 {
+    margin-bottom: 20px;
+}
+
+.company-info p {
+    margin-bottom: 12px;
+}
+
+/* Dynamic Job List */
+
+.dynamic-jobs {
+    padding: 40px 8%;
+    text-align: center;
+}
+
+.dynamic-jobs h2 {
+    margin-bottom: 25px;
+    color: #263238;
+}
+
+.dynamic-job-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.dynamic-job-card {
+    padding: 25px;
+    text-align: left;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.dynamic-job-card h3 {
+    color: #e66b32;
+    margin-bottom: 15px;
+}
+
+.dynamic-job-card p {
+    margin-bottom: 10px;
+    color: #555;
+}
+
+@media (max-width: 768px) {
+    .dynamic-job-container {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,16 @@
+MERN Stack consists of MongoDB, Express.js, React.js, and Node.js. Each technology has a specific responsibility in a full-stack application.
+
+1. User Interface – React.js
+React.js is responsible for developing the frontend of the employee management system. It allows administrators to create, view, update, and delete employee records through an interactive user interface.
+
+2. Backend API – Express.js
+Express.js handles backend API requests and defines routes for performing CRUD operations (Create, Read, Update, Delete) on employee records.
+
+3. Server-side JavaScript Execution – Node.js
+Node.js provides the runtime environment to execute JavaScript on the server. It processes client requests and runs backend logic.
+
+4. Database – MongoDB
+MongoDB stores employee information such as employee name, email, contact number, department, and salary. It allows data to be stored, retrieved, updated, and deleted.
+
+Conclusion:
+All four MERN technologies work together to build a complete employee management system. React.js handles the frontend, Express.js manages APIs, Node.js executes server-side code, and MongoDB manages the database.

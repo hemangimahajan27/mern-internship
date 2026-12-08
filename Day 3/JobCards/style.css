@@ -1,0 +1,135 @@
+
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    padding: 30px;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+header h1 {
+    color: #222;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #666;
+}
+
+/* Job Container */
+.job-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Job Card */
+.job-card {
+    flex: 1 1 280px;
+    max-width: 380px;
+
+    background-color: white;
+    padding: 25px;
+
+    border: 1px solid #ddd;
+    border-radius: 12px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    transition: transform 0.3s;
+}
+
+/* Hover Effect */
+.job-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Job Title */
+.job-card h2 {
+    color: #222;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+/* Company Name */
+.job-card h3 {
+    color: #168b73;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+/* Job Details */
+.job-card p {
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+/* Skills */
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.skills span {
+    background-color: #e8f6f3;
+    color: #117864;
+
+    padding: 7px 12px;
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Apply Button */
+.job-card button {
+    width: 100%;
+    padding: 12px;
+
+    background-color: #168b73;
+    color: white;
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.job-card button:hover {
+    background-color: #117864;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .job-card {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+}
