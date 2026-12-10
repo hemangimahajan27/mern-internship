@@ -1,0 +1,7 @@
+[
+  { "id": 1, "title": "MERN Stack Developer", "company": "Tech Solutions", "location": "Pune" },
+  { "id": 2, "title": "Frontend Developer", "company": "Pixel Labs", "location": "Bengaluru" },
+  { "id": 3, "title": "Backend Developer", "company": "DataBridge", "location": "Mumbai" },
+  { "id": 4, "title": "UI/UX Designer", "company": "Designwave", "location": "Remote" },
+  { "id": 5, "title": "DevOps Engineer", "company": "CloudNine", "location": "Hyderabad" }
+]
