@@ -1,0 +1,112 @@
+### Manual API tests for the VS Code "REST Client" extension (click "Send Request" above a line).
+
+@base = http://localhost:5000
+
+### Status
+GET {{base}}/api/status
+
+### Unknown route (404)
+GET {{base}}/api/unknown
+
+### ---------- JOBS ----------
+GET {{base}}/api/jobs
+
+###
+GET {{base}}/api/jobs?search=React
+
+###
+GET {{base}}/api/jobs?location=Bangalore&employmentType=Full-time&status=Open
+
+###
+GET {{base}}/api/jobs/101
+
+###
+POST {{base}}/api/jobs
+Content-Type: application/json
+
+{
+  "title": "Node.js Developer",
+  "company": "Tech Solutions",
+  "location": "Bangalore",
+  "employmentType": "Full-time",
+  "experience": "2-4 years",
+  "salary": "8-12 LPA",
+  "skills": ["Node.js", "Express.js"],
+  "description": "Build REST APIs."
+}
+
+###
+PUT {{base}}/api/jobs/101
+Content-Type: application/json
+
+{
+  "title": "MERN Stack Developer",
+  "company": "CareerConnect Technologies",
+  "location": "Bangalore",
+  "employmentType": "Full-time",
+  "experience": "3-5 years",
+  "salary": "8-12 LPA",
+  "skills": ["React", "Node.js", "MongoDB"],
+  "description": "Updated description.",
+  "status": "Open"
+}
+
+###
+PATCH {{base}}/api/jobs/101
+Content-Type: application/json
+
+{ "status": "Closed" }
+
+###
+DELETE {{base}}/api/jobs/101
+
+### ---------- CANDIDATES ----------
+GET {{base}}/api/candidates
+
+###
+GET {{base}}/api/candidates?search=Rahul
+
+###
+GET {{base}}/api/candidates?status=Interview&location=Bangalore
+
+###
+GET {{base}}/api/candidates/1
+
+###
+POST {{base}}/api/candidates
+Content-Type: application/json
+
+{
+  "name": "Ankit Kumar",
+  "email": "ankit@example.com",
+  "phone": "9876543210",
+  "position": "Node.js Developer",
+  "experience": 3,
+  "location": "Bangalore",
+  "status": "Applied",
+  "skills": ["Node.js", "Express.js", "MongoDB"]
+}
+
+###
+PATCH {{base}}/api/candidates/1
+Content-Type: application/json
+
+{ "status": "Hired" }
+
+###
+DELETE {{base}}/api/candidates/1
+
+### ---------- ERROR CASES ----------
+GET {{base}}/api/jobs/abc
+
+###
+GET {{base}}/api/jobs/99999
+
+###
+POST {{base}}/api/candidates
+Content-Type: application/json
+
+{ "name": "Missing fields" }
+
+###
+GET {{base}}/api/test-error
