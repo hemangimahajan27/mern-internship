@@ -1,0 +1,14 @@
+{
+  "name": "careerconnect-api",
+  "version": "1.0.0",
+  "description": "CareerConnect recruitment API foundation built with the native Node.js http module",
+  "main": "src/server.js",
+  "type": "module",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "dev": "node --env-file=.env --watch src/server.js"
+  },
+  "keywords": ["nodejs", "api", "careerconnect"],
+  "license": "ISC"
+}

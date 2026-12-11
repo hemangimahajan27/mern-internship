@@ -1,0 +1,8 @@
+[
+  { "id": 101, "title": "MERN Stack Developer", "company": "CareerConnect Technologies", "location": "Bangalore", "salary": "6-10 LPA" },
+  { "id": 102, "title": "Frontend Developer", "company": "Pixel Labs", "location": "Pune", "salary": "5-9 LPA" },
+  { "id": 103, "title": "Backend Developer", "company": "DataBridge", "location": "Mumbai", "salary": "9-15 LPA" },
+  { "id": 104, "title": "Mobile App Developer", "company": "TapForge", "location": "Bangalore", "salary": "7-13 LPA" },
+  { "id": 105, "title": "DevOps Engineer", "company": "CloudNine", "location": "Hyderabad", "salary": "12-20 LPA" },
+  { "id": 106, "title": "UI/UX Designer", "company": "Designwave", "location": "Remote", "salary": "5-8 LPA" }
+]

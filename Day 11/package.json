@@ -1,0 +1,14 @@
+{
+  "name": "day-11-nodejs-basics",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Day 11 practical exercises: Node.js basics, file system and a native HTTP API",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "practice": "node practice.js",
+    "jobs": "node readJobs.js",
+    "stats": "node candidateStats.js",
+    "server": "node httpServer.js"
+  }
+}
