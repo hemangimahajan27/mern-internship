@@ -1,0 +1,18 @@
+{
+  "name": "careerconnect-db",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CareerConnect MongoDB database: seed data, queries, updates, deletes, indexes and quality checks (mongosh scripts)",
+  "scripts": {
+    "db:create": "mongosh \"mongodb://localhost:27017/careerconnect\" --quiet --file scripts/01-create-database.js",
+    "db:seed": "mongosh \"mongodb://localhost:27017/careerconnect\" --quiet --file scripts/02-seed-data.js",
+    "db:practical": "mongosh \"mongodb://localhost:27017/careerconnect\" --quiet --file scripts/03-practical-queries.js",
+    "db:queries": "mongosh \"mongodb://localhost:27017/careerconnect\" --quiet --file scripts/04-project-queries.js",
+    "db:updates": "mongosh \"mongodb://localhost:27017/careerconnect\" --quiet --file scripts/05-updates.js",
+    "db:deletes": "mongosh \"mongodb://localhost:27017/careerconnect\" --quiet --file scripts/06-deletes.js",
+    "db:indexes": "mongosh \"mongodb://localhost:27017/careerconnect\" --quiet --file scripts/07-indexes.js",
+    "db:quality": "mongosh \"mongodb://localhost:27017/careerconnect\" --quiet --file scripts/08-data-quality-checks.js",
+    "db:quality-demo": "mongosh \"mongodb://localhost:27017/careerconnect\" --quiet --file scripts/09-data-quality-demo.js",
+    "db:setup": "npm run db:create && npm run db:seed && npm run db:indexes"
+  }
+}
