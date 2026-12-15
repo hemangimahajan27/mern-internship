@@ -1,0 +1,10 @@
+const router = require("express").Router();
+const c = require("../controllers/applicationController");
+const { protect } = require("../middleware/authMiddleware");
+const authorize = require("../middleware/authorize");
+
+router.post("/", protect, authorize("candidate"), c.createApplication);
+router.get("/", protect, authorize("candidate", "recruiter", "admin"), c.getApplications);
+router.patch("/:id/status", protect, authorize("recruiter", "admin"), c.updateStatus);
+
+module.exports = router;
