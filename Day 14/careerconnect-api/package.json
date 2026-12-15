@@ -1,0 +1,30 @@
+{
+  "name": "careerconnect-api",
+  "version": "1.0.0",
+  "description": "CareerConnect Job Portal REST API: Express + Mongoose + MongoDB",
+  "main": "src/server.js",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/seed/seed.js",
+    "test:api": "node scripts/smokeTest.js"
+  },
+  "keywords": [
+    "express",
+    "mongoose",
+    "mongodb",
+    "rest",
+    "careerconnect"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "mongoose": "^8.24.13"
+  }
+}

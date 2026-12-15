@@ -1,0 +1,189 @@
+### Manual API tests for the VS Code "REST Client" extension (click "Send Request" above a request).
+### Ids are captured from earlier responses, so run the requests top to bottom.
+
+@base = http://localhost:5000
+
+### Status
+GET {{base}}/api/status
+
+### ---------- COMPANIES ----------
+# @name createCompany
+POST {{base}}/api/companies
+Content-Type: application/json
+
+{
+  "name": "Tech Solutions",
+  "industry": "Technology",
+  "location": "Bangalore",
+  "website": "https://techsolutions.example.com",
+  "companySize": "51-200",
+  "description": "Software consultancy."
+}
+
+###
+@companyId = {{createCompany.response.body.data.id}}
+
+###
+GET {{base}}/api/companies
+
+###
+GET {{base}}/api/companies?search=tech&sort=name
+
+###
+GET {{base}}/api/companies/{{companyId}}
+
+###
+PATCH {{base}}/api/companies/{{companyId}}
+Content-Type: application/json
+
+{ "companySize": "201-500" }
+
+### ---------- JOBS ----------
+# @name createJob
+POST {{base}}/api/jobs
+Content-Type: application/json
+
+{
+  "title": "MERN Stack Developer",
+  "companyId": "{{companyId}}",
+  "location": "Bangalore",
+  "employmentType": "Full-time",
+  "experienceMin": 2,
+  "experienceMax": 4,
+  "salaryMin": 600000,
+  "salaryMax": 1000000,
+  "skills": ["React", "Node.js", "MongoDB", "Express.js"],
+  "description": "Build full-stack applications."
+}
+
+###
+@jobId = {{createJob.response.body.data.id}}
+
+###
+GET {{base}}/api/jobs
+
+###
+GET {{base}}/api/jobs?search=React&location=Bangalore&status=Open&sort=-postedAt&page=1&limit=5
+
+###
+GET {{base}}/api/jobs?experience=3&minSalary=1000000
+
+###
+GET {{base}}/api/jobs/{{jobId}}
+
+###
+PATCH {{base}}/api/jobs/{{jobId}}
+Content-Type: application/json
+
+{ "status": "Closed" }
+
+### ---------- CANDIDATES ----------
+# @name createCandidate
+POST {{base}}/api/candidates
+Content-Type: application/json
+
+{
+  "name": "Ankit Kumar",
+  "email": "ankit@example.com",
+  "phone": "9876543210",
+  "location": "Bangalore",
+  "experience": 3,
+  "currentPosition": "Node.js Developer",
+  "skills": ["Node.js", "Express.js", "MongoDB"],
+  "status": "Applied"
+}
+
+###
+@candidateId = {{createCandidate.response.body.data.id}}
+
+###
+GET {{base}}/api/candidates?page=1&limit=10
+
+###
+GET {{base}}/api/candidates?search=React
+
+###
+GET {{base}}/api/candidates?status=Interview&location=Bangalore
+
+###
+GET {{base}}/api/candidates?experienceMin=3&sort=-experience
+
+###
+GET {{base}}/api/candidates?fields=name,email,status&limit=5
+
+###
+PATCH {{base}}/api/candidates/{{candidateId}}
+Content-Type: application/json
+
+{ "status": "Interview", "skills": ["Node.js", "Express.js", "MongoDB", "Docker"] }
+
+### ---------- APPLICATIONS ----------
+### (needs an OPEN job: set the job back to Open first)
+PATCH {{base}}/api/jobs/{{jobId}}
+Content-Type: application/json
+
+{ "status": "Open" }
+
+###
+# @name createApplication
+POST {{base}}/api/applications
+Content-Type: application/json
+
+{
+  "candidateId": "{{candidateId}}",
+  "jobId": "{{jobId}}",
+  "coverLetter": "I would love to join.",
+  "resumeFilename": "ankit.pdf"
+}
+
+###
+@applicationId = {{createApplication.response.body.data.id}}
+
+###
+GET {{base}}/api/applications?candidateId={{candidateId}}
+
+###
+PATCH {{base}}/api/applications/{{applicationId}}
+Content-Type: application/json
+
+{ "status": "Shortlisted" }
+
+### ---------- ERROR CASES ----------
+### Invalid candidate (400 with every problem listed)
+POST {{base}}/api/candidates
+Content-Type: application/json
+
+{ "email": "invalid", "experience": -5 }
+
+###
+### Duplicate email (409)
+POST {{base}}/api/candidates
+Content-Type: application/json
+
+{
+  "name": "Another Ankit", "email": "ankit@example.com", "location": "Pune",
+  "experience": 1, "currentPosition": "Developer"
+}
+
+###
+### Invalid id (400)
+GET {{base}}/api/candidates/abc123
+
+###
+### Valid but unknown id (404)
+GET {{base}}/api/candidates/64b7f0c2e1a2b3c4d5e6f708
+
+###
+GET {{base}}/api/unknown
+
+### ---------- CLEAN UP ----------
+DELETE {{base}}/api/applications/{{applicationId}}
+
+###
+DELETE {{base}}/api/candidates/{{candidateId}}
+
+###
+DELETE {{base}}/api/jobs/{{jobId}}
+
+###
+DELETE {{base}}/api/companies/{{companyId}}
