@@ -1,0 +1,33 @@
+const mongoose = require("mongoose");
+
+const jobSchema = new mongoose.Schema(
+  {
+    title: { type: String, required: [true, "Job title is required"], trim: true, minlength: 3, maxlength: 120 },
+    company: { type: mongoose.Schema.Types.ObjectId, ref: "Company", required: [true, "Company is required"] },
+    // Owner. Always set from req.user.userId on the server, never from the request body.
+    recruiterId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, index: true },
+    location: { type: String, required: [true, "Location is required"], trim: true },
+    employmentType: {
+      type: String,
+      enum: { values: ["Full-time", "Part-time", "Contract", "Internship", "Remote"], message: "Invalid employment type" },
+      default: "Full-time",
+    },
+    salaryMin: { type: Number, min: 0, default: 0 },
+    salaryMax: { type: Number, min: 0, default: 0 },
+    experienceMin: { type: Number, min: 0, max: 50, default: 0 },
+    experienceMax: { type: Number, min: 0, max: 50, default: 0 },
+    skills: { type: [String], default: [] },
+    description: { type: String, trim: true, maxlength: 4000, default: "" },
+    status: { type: String, enum: ["open", "closed"], default: "open" },
+  },
+  { timestamps: true }
+);
+
+jobSchema.pre("validate", function (next) {
+  if (this.salaryMax < this.salaryMin) this.invalidate("salaryMax", "salaryMax cannot be less than salaryMin");
+  if (this.experienceMax < this.experienceMin)
+    this.invalidate("experienceMax", "experienceMax cannot be less than experienceMin");
+  next();
+});
+
+module.exports = mongoose.model("Job", jobSchema);

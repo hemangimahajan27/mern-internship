@@ -1,0 +1,29 @@
+const mongoose = require("mongoose");
+
+const candidateSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: [true, "Name is required"], trim: true, minlength: 2, maxlength: 80 },
+    email: {
+      type: String,
+      required: [true, "Email is required"],
+      unique: true,
+      lowercase: true,
+      trim: true,
+      match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "Email format is invalid"],
+    },
+    phone: { type: String, trim: true, default: "" },
+    position: { type: String, trim: true, default: "" },
+    experience: { type: Number, min: 0, max: 50, default: 0 },
+    location: { type: String, trim: true, default: "" },
+    skills: { type: [String], default: [] },
+    status: {
+      type: String,
+      enum: ["Applied", "Shortlisted", "Interview", "Hired", "Rejected"],
+      default: "Applied",
+    },
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model("Candidate", candidateSchema);

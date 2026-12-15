@@ -1,0 +1,60 @@
+const Candidate = require("../models/Candidate");
+const { AppError } = require("../middleware/errorMiddleware");
+
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// GET /api/candidates?search=&status=&page=&limit=  (recruiter/admin)
+exports.getCandidates = async (req, res, next) => {
+  try {
+    const filter = {};
+    const { search, status } = req.query;
+    if (typeof status === "string" && status) filter.status = status;
+    if (typeof search === "string" && search.trim()) {
+      const re = new RegExp(esc(search.trim()), "i");
+      filter.$or = [{ name: re }, { position: re }, { skills: re }];
+    }
+    const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 10, 1), 50);
+    const [total, candidates] = await Promise.all([
+      Candidate.countDocuments(filter),
+      Candidate.find(filter).sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit),
+    ]);
+    res.json({ success: true, candidates, pagination: { page, limit, total, pages: Math.ceil(total / limit) || 1 } });
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.getCandidate = async (req, res, next) => {
+  try {
+    const candidate = await Candidate.findById(req.params.id);
+    if (!candidate) throw new AppError("Candidate not found", 404, "NOT_FOUND");
+    res.json({ success: true, candidate });
+  } catch (err) {
+    next(err);
+  }
+};
+
+// PATCH /api/candidates/:id (status only for this day)
+exports.updateCandidate = async (req, res, next) => {
+  try {
+    const { status } = req.body || {};
+    if (!Candidate.schema.path("status").enumValues.includes(status)) throw new AppError("Invalid status", 400, "VALIDATION_ERROR", { status: "Invalid status" });
+    const candidate = await Candidate.findByIdAndUpdate(req.params.id, { status }, { new: true, runValidators: true });
+    if (!candidate) throw new AppError("Candidate not found", 404, "NOT_FOUND");
+    res.json({ success: true, candidate });
+  } catch (err) {
+    next(err);
+  }
+};
+
+// DELETE /api/candidates/:id (admin)
+exports.deleteCandidate = async (req, res, next) => {
+  try {
+    const candidate = await Candidate.findByIdAndDelete(req.params.id);
+    if (!candidate) throw new AppError("Candidate not found", 404, "NOT_FOUND");
+    res.json({ success: true, message: "Candidate deleted" });
+  } catch (err) {
+    next(err);
+  }
+};

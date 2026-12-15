@@ -1,0 +1,67 @@
+const BASE = process.env.REACT_APP_API_URL || "http://localhost:5000/api";
+const TOKEN_KEY = "cc_token";
+
+export const tokenStore = {
+  get: () => { try { return localStorage.getItem(TOKEN_KEY); } catch { return null; } },
+  set: (t) => { try { localStorage.setItem(TOKEN_KEY, t); } catch {} },
+  clear: () => { try { localStorage.removeItem(TOKEN_KEY); } catch {} },
+};
+
+// AuthContext registers a callback here so an expired/invalid token logs the user out everywhere.
+let onUnauthorized = () => {};
+export const setUnauthorizedHandler = (fn) => { onUnauthorized = fn; };
+
+export class ApiError extends Error {
+  constructor(message, status, code, errors) { super(message); this.status = status; this.code = code; this.errors = errors || {}; }
+}
+
+export async function request(path, { method = "GET", body, auth = true } = {}) {
+  const headers = { "Content-Type": "application/json" };
+  const token = tokenStore.get();
+  if (auth && token) headers.Authorization = `Bearer ${token}`;
+  let res;
+  try {
+    res = await fetch(BASE + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
+  } catch {
+    throw new ApiError("Cannot reach the server. Is the API running?", 0, "NETWORK");
+  }
+  let data = {};
+  try { data = await res.json(); } catch {}
+  if (!res.ok) {
+    if (auth && token && res.status === 401 && ["TOKEN_EXPIRED", "INVALID_TOKEN", "USER_NOT_FOUND"].includes(data.code)) onUnauthorized(data.code);
+    throw new ApiError(data.message || "Request failed", res.status, data.code, data.errors);
+  }
+  return data;
+}
+
+const qs = (o) => { const p = new URLSearchParams(Object.entries(o).filter(([, v]) => v !== "" && v != null)); const s = p.toString(); return s ? `?${s}` : ""; };
+
+export const authApi = {
+  register: (b) => request("/auth/register", { method: "POST", body: b, auth: false }),
+  login: (b) => request("/auth/login", { method: "POST", body: b, auth: false }),
+  profile: () => request("/auth/profile"),
+};
+export const jobsApi = {
+  list: () => request("/jobs", { auth: false }),
+  get: (id) => request(`/jobs/${id}`, { auth: false }),
+  mine: () => request("/jobs/mine"),
+  create: (b) => request("/jobs", { method: "POST", body: b }),
+  update: (id, b) => request(`/jobs/${id}`, { method: "PATCH", body: b }),
+  remove: (id) => request(`/jobs/${id}`, { method: "DELETE" }),
+};
+export const companiesApi = { list: () => request("/companies", { auth: false }) };
+export const applicationsApi = {
+  list: () => request("/applications"),
+  create: (b) => request("/applications", { method: "POST", body: b }),
+  setStatus: (id, status) => request(`/applications/${id}/status`, { method: "PATCH", body: { status } }),
+};
+export const candidatesApi = {
+  list: (params) => request(`/candidates${qs(params)}`),
+  setStatus: (id, status) => request(`/candidates/${id}`, { method: "PATCH", body: { status } }),
+  remove: (id) => request(`/candidates/${id}`, { method: "DELETE" }),
+};
+export const adminApi = {
+  users: (params = {}) => request(`/admin/users${qs(params)}`),
+  create: (b) => request("/admin/users", { method: "POST", body: b }),
+  update: (id, b) => request(`/admin/users/${id}`, { method: "PATCH", body: b }),
+};
